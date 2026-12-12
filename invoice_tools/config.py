@@ -1,7 +1,9 @@
 from decimal import Decimal
 
-import tomllib
-
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
 
 def load_tax_rates(path):
     with open(path, "rb") as fh:
